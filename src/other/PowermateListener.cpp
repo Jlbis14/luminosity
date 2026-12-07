@@ -12,6 +12,17 @@ namespace PowermateListenerConstants {
     static const double degreesPerTick = 3.6;  // 360 degree / 100 ticks
 }
 
+// On 32-bit systems with 64-bit time_t (e.g. Debian / Raspberry Pi OS Trixie armhf)
+// struct input_event has no 'time' member; use the accessor macros from linux/input.h:
+#ifndef input_event_sec
+#define input_event_sec time.tv_sec
+#define input_event_usec time.tv_usec
+#endif
+
+static double eventTimeMs(const input_event& event) {
+    return event.input_event_sec * 1000.0 + (event.input_event_usec * 0.001);
+}
+
 
 PowermateListener::PowermateListener(QObject* parent)
     : QThread(parent)
@@ -35,7 +46,7 @@ void PowermateListener::processEvent(const input_event& event) {
             qDebug() << "Powermate: Unexpected rotation event: " << event.code;
         } else {
             // time since last rotation event:
-            double time = event.time.tv_sec * 1000 + (event.time.tv_usec * 0.001);
+            double time = eventTimeMs(event);
             double delta = time - m_lastRotationTime;
             m_lastRotationTime = time;
 
@@ -49,12 +60,12 @@ void PowermateListener::processEvent(const input_event& event) {
         } else {
             if(event.value) {
                 m_isPressed = true;
-                m_lastPressTime = event.time.tv_sec * 1000 + (event.time.tv_usec * 0.001);
+                m_lastPressTime = eventTimeMs(event);
                 emit pressed();
             } else {
                 m_isPressed = false;
                 // time since last press event:
-                double time = event.time.tv_sec * 1000 + (event.time.tv_usec * 0.001);
+                double time = eventTimeMs(event);
                 double deltaInSec = (time - m_lastPressTime) / 1000;
                 emit released(deltaInSec);
             }
@@ -95,8 +106,7 @@ void PowermateListener::run() {
 void PowermateListener::setBrightness(double value) {
     if (!m_outputDevice.isWritable()) return;
     int brightness = int(limit(0., value*255, 255.));
-    input_event event;
-    event.time = timeval{0, 0};
+    input_event event{};
     event.type = 0x04;
     event.code = 0x01;
     event.value = brightness;
@@ -115,8 +125,7 @@ void PowermateListener::startPulsing() {
             (pulseType << 17) |
             (asleep << 19) |
             (awake << 20);
-    input_event event;
-    event.time = timeval{0, 0};
+    input_event event{};
     event.type = 0x04;
     event.code = 0x01;
     event.value = data;
