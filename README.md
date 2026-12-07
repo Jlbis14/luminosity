@@ -39,7 +39,7 @@ cd luminosity
 INSTALL_DEPS=1 ./deploy/pi/build.sh lite     # or: full
 ```
 
-A Pi 3B+ compiles with `JOBS=2` (the default) in about an hour. Add swap if the compiler runs out of memory, or use the CI artifact instead.
+On a Pi 3B+ the compile can take an hour or more with `JOBS=2` (the default). Add swap if the compiler runs out of memory, or use the CI artifact instead.
 
 Runtime packages for a prebuilt binary:
 
