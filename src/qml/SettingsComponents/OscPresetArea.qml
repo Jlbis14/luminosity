@@ -121,70 +121,7 @@ StretchColumn {
         }
     }
 
-    StretchColumn {
-        visible: oscManager.currentPreset.type === "Hog4" && showSpecificStatus
-        defaultSize: 30*dp
-        height: implicitHeight
-        BlockRow {
-            StretchText {
-                text: "Hog Console:"
-            }
-            StretchText {
-                hAlign: Text.AlignRight
-                color: controller.hogManager().connected ? "lightgreen" : "red"
-                text: controller.hogManager().connected ? "Running" : "No Feedback"
-            }
-        }
-        BlockRow {
-            StretchText {
-                text: oscManager.currentPreset.ip || "?"
-                color: "#aaa"
-            }
-        }
-    }
 
-    StretchColumn {
-        visible: ["X32", "X Air"].indexOf(oscManager.currentPreset.type) !== -1 && showSpecificStatus
-        defaultSize: 30*dp
-        height: implicitHeight
-        BlockRow {
-            StretchText {
-                text: "Connection:"
-            }
-            StretchText {
-                hAlign: Text.AlignHCenter
-                color: text === "Ok" ? "lightgreen" : "red"
-                text: controller.x32Manager().isConnected ? "Ok" : "Timeout"
-            }
-        }
-        BlockRow {
-            StretchText {
-                text: "Name:"
-            }
-            StretchText {
-                hAlign: Text.AlignHCenter
-                text: controller.x32Manager().consoleInfoName
-            }
-        }
-        BlockRow {
-            StretchText {
-                text: "Model:"
-            }
-            StretchText {
-                hAlign: Text.AlignHCenter
-                text: controller.x32Manager().consoleInfoModel
-            }
-        }
-        BlockRow {
-            StretchText {
-                text: "Version:"
-            }
-            StretchText {
-                hAlign: Text.AlignHCenter
-                text: controller.x32Manager().consoleInfoVersion
-            }
-        }
-    }
 
     StretchRow {
         height: 30*dp

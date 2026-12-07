@@ -11,7 +11,7 @@ import "."
 
 
 Window {
-    title: "luminosus - " + controller.getVersionString()
+    title: "Luminosity - " + controller.getVersionString()
     width: 1000
     height: 800
     property bool bgIsSeamless: guiManager.backgroundName.indexOf("tiled") !== -1

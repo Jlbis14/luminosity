@@ -49,7 +49,7 @@ Item {
         height: 50*dp
         anchors.centerIn: parent
         anchors.verticalCenterOffset: 80*dp
-        onClick: stackView.push("qrc:/qml/Tutorial/SelectConsole.qml")
+        onClick: stackView.push("qrc:/qml/Tutorial/EosDiscovery.qml")
         mouseOverEnabled: true
 
         Rectangle {

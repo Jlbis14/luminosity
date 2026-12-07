@@ -33,17 +33,6 @@ VerticalScrollView {
         }
 
         SettingsCategory {
-            name: "Audio Console"
-
-            X32Settings {
-                visible: !parent.collapsed
-            }
-        }
-
-        HorizontalDivider {  // ------------------------------------------------------
-        }
-
-        SettingsCategory {
             name: "Custom OSC"
 
             OscSettings {

@@ -75,10 +75,8 @@
         <file>qml/SettingsComponents/SettingsCategory.qml</file>
         <file>qml/SettingsComponents/EosSettings.qml</file>
         <file>qml/SettingsComponents/OscSettings.qml</file>
-        <file>qml/SettingsComponents/X32Settings.qml</file>
         <file>qml/SettingsComponents/GuiSettings.qml</file>
         <file>qml/SettingsComponents/AboutSection.qml</file>
-        <file>qml/SettingsComponents/ArtnetSettings.qml</file>
         <file>qml/CueListEntry.qml</file>
         <file>qml/CustomControls/BrightnessSlider.qml</file>
         <file>qml/CustomControls/DotColorPicker.qml</file>
@@ -104,16 +102,11 @@
         <file>qml/Tutorial/SlideShow.qml</file>
         <file>qml/Tutorial/content.js</file>
         <file>qml/Tutorial/EosIp.qml</file>
-        <file>qml/Tutorial/SelectConsole.qml</file>
         <file>qml/Tutorial/EosOscVersion.qml</file>
         <file>qml/Tutorial/EosShowSettings.qml</file>
         <file>qml/Tutorial/EosName.qml</file>
         <file>qml/Tutorial/ConnectionName.qml</file>
         <file>qml/Tutorial/EosStatus.qml</file>
-        <file>qml/Tutorial/HogIp.qml</file>
-        <file>qml/Tutorial/HogSettings.qml</file>
-        <file>qml/Tutorial/HogStatus.qml</file>
-        <file>qml/Tutorial/HogName.qml</file>
         <file>qml/Tutorial/EosDiscovery.qml</file>
         <file>qml/CombinationEntry.qml</file>
         <file>qml/CustomControls/LaunchpadPushButton.qml</file>

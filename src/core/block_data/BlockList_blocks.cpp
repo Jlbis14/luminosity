@@ -29,16 +29,6 @@
 #include "block_implementations/Eos/EosSubBlock.h"
 #include "block_implementations/Eos/EosEncoderBlock.h"
 #include "block_implementations/Eos/EosSpeedMasterBlock.h"
-#include "block_implementations/Theater/DimmerBlock.h"
-#include "block_implementations/Theater/RgbLightBlock.h"
-#include "block_implementations/Theater/RgbWLightBlock.h"
-#include "block_implementations/Theater/RgbWAUVLightBlock.h"
-#include "block_implementations/Theater/VerticalPatchBlock.h"
-#include "block_implementations/Theater/PresetBlock.h"
-#include "block_implementations/Theater/SceneSliderBlock.h"
-#include "block_implementations/Theater/CueListBlock.h"
-#include "block_implementations/Theater/CueListHelperBlock.h"
-#include "block_implementations/Theater/MatrixBlock.h"
 #include "block_implementations/Info/StopwatchBlock.h"
 #include "block_implementations/Info/PreviewBlock.h"
 #include "block_implementations/Info/QmlOnlyBlock.h"
@@ -74,9 +64,7 @@
 #include "block_implementations/Logic/CommandlineBlock.h"
 #include "block_implementations/Logic/KeyPressBlock.h"
 #include "block_implementations/Logic/PresentationSlideBlock.h"
-#include "block_implementations/Logic/PresentationSlideDmxBlock.h"
 #include "block_implementations/Logic/PresentationRemoteBlock.h"
-#include "block_implementations/Logic/DmxValueRangeBlock.h"
 #include "block_implementations/Luminosus/LuminosusInfoBlock.h"
 #include "block_implementations/Luminosus/ControlsTestBlock.h"
 #include "block_implementations/Luminosus/ChangeProjectBlock.h"
@@ -96,12 +84,6 @@
 #include "block_implementations/OSC/OscInBlock.h"
 #include "block_implementations/OSC/OscOutBlock.h"
 #include "block_implementations/OSC/OscMonitorBlock.h"
-#include "block_implementations/X32/X32ChannelBlock.h"
-#include "block_implementations/X32/XAirAuxBlock.h"
-#include "block_implementations/X32/X32OscMonitorBlock.h"
-#include "block_implementations/sACN/SAcnInBlock.h"
-#include "block_implementations/sACN/VirtualFixtureBlock.h"
-#include "block_implementations/Hog4/Hog4FaderBlock.h"
 
 void BlockList::addAllBlocks() {
     // defines order in UI
@@ -142,7 +124,6 @@ void BlockList::addAllBlocks() {
     addBlock(TickGeneratorBlock::info());
 
     // Line / Matrix:
-    addBlock(VerticalPatchBlock::info());
     addBlock(BasicTransformBlock::info());
     addBlock(OffsetBlock::info());
     addBlock(OneDimensionalPattern::info());
@@ -154,14 +135,9 @@ void BlockList::addAllBlocks() {
     addBlock(ImageBlock::info());
     addBlock(VideoBlock::info());
     addBlock(PresentationSlideBlock::info());
-    addBlock(PresentationSlideDmxBlock::info());
     addBlock(PresentationRemoteBlock::info());
     addBlock(ProjectorShutterBlock::info());
 
-    // sACN Input
-    addBlock(SAcnInBlock::info());
-    addBlock(VirtualFixtureBlock::info());
-    addBlock(DmxValueRangeBlock::info());
 
     // Groups / Projects
     addBlock(GroupBlock::info());
@@ -208,13 +184,7 @@ void BlockList::addAllBlocks() {
     addBlock(EosInfoBlock::info());
     addBlock(EosOscMonitorBlock::info());
 
-    // Hog 4
-    addBlock(Hog4FaderBlock::info());
 
-    // X32
-    addBlock(X32ChannelBlock::info());
-    addBlock(XAirAuxBlock::info());
-    addBlock(X32OscMonitorBlock::info());
 
     // Sound2Light
     addBlock(AudioLevelBlock::info());
@@ -237,14 +207,4 @@ void BlockList::addAllBlocks() {
     addBlock(MidiProgramOutBlock::info());
     addBlock(MidiMonitorBlock::info());
 
-    // Theater
-    addBlock(DimmerBlock::info());
-    addBlock(RgbLightBlock::info());
-    addBlock(RgbWLightBlock::info());
-    addBlock(RgbWAUVLightBlock::info());
-    addBlock(PresetBlock::info());
-    addBlock(CueListBlock::info());
-    addBlock(CueListHelperBlock::info());
-    addBlock(SceneSliderBlock::info());
-    addBlock(MatrixBlock::info());
 }
