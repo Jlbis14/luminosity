@@ -27,9 +27,11 @@
 #include "qtquick_items/TouchArea.h"
 #include "qtquick_items/NodeConnectionLines.h"
 #include "qtquick_items/SpectrumItem.h"
+#ifndef LUMINOSITY_LITE
 #include "qtquick_items/AudioSpectrumItem.h"
 #include "qtquick_items/AudioBarSpectrumItem.h"
 #include "qtquick_items/SpectralHistoryItem.h"
+#endif
 #include "qtquick_items/LineItem.h"
 #include "qtquick_items/CustomImagePainter.h"
 
@@ -131,9 +133,11 @@ int main(int argc, char* argv[]) {
     qmlRegisterType<StretchRow>("CustomElements", 1, 0, "StretchRow");
     qmlRegisterType<NodeConnectionLines>("CustomElements", 1, 0, "NodeConnectionLines");
     qmlRegisterType<SpectrumItem>("CustomElements", 1, 0, "SpectrumItem");
+#ifndef LUMINOSITY_LITE
     qmlRegisterType<AudioSpectrumItem>("CustomElements", 1, 0, "AudioSpectrumItem");
     qmlRegisterType<AudioBarSpectrumItem>("CustomElements", 1, 0, "AudioBarSpectrumItem");
     qmlRegisterType<SpectralHistoryItem>("CustomElements", 1, 0, "SpectralHistoryItem");
+#endif
     qmlRegisterType<LineItem>("CustomElements", 1, 0, "LineItem");
     qmlRegisterType<CustomImagePainter>("CustomElements", 1, 0, "ImagePainter");
     qRegisterMetaType<TouchAreaEvent>();

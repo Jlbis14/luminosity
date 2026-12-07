@@ -1,8 +1,9 @@
 #include "core/MainController.h"
 
+#ifndef LUMINOSITY_LITE
 #include "audio/AudioEngine.h"
+#endif
 #include "core/manager/KeyboardEmulator.h"
-#include "eos_specific/HogOSCManager.h"
 
 #include <QSysInfo>
 #include <QJsonObject>
@@ -15,21 +16,38 @@
 
 #include <string>
 
+namespace {
+// Update rate of the block engine. The lite build defaults to 30 fps to save CPU
+// on small boards; override with the LUMINOSITY_FPS environment variable (10-100).
+int engineFps() {
+#ifdef LUMINOSITY_LITE
+    int fps = 30;
+#else
+    int fps = 50;
+#endif
+    bool ok = false;
+    int envFps = qEnvironmentVariableIntValue("LUMINOSITY_FPS", &ok);
+    if (ok && envFps >= 10 && envFps <= 100) fps = envFps;
+    return fps;
+}
+}  // namespace
+
 MainController::MainController(QQmlApplicationEngine& qmlEngine, QString templateFile, bool forceImport, QObject* parent)
     : QObject(parent)
     , m_guiManager(this, qmlEngine)
     , m_logManager(this)
-    , m_engine(this)
+    , m_engine(this, engineFps())
+#ifndef LUMINOSITY_LITE
     , m_audioEngine(new AudioEngine(this))
-    , m_output(this)
+#else
+    , m_audioEngine(nullptr)
+#endif
     , m_blockManager(this)
     , m_powermate()
 	, m_midi(this)
-    , m_customOsc(this, { OscConnectionType::Custom, OscConnectionType::Eos, OscConnectionType::Hog4, OscConnectionType::X32, OscConnectionType::X_Air })
-    , m_lightingConsoleConnection(this, { OscConnectionType::Eos, OscConnectionType::Hog4 })
-    , m_audioConsoleConnection(this, { OscConnectionType::X32, OscConnectionType::X_Air })
+    , m_customOsc(this, { OscConnectionType::Custom, OscConnectionType::Eos })
+    , m_lightingConsoleConnection(this, { OscConnectionType::Eos })
     , m_eosManager(this)
-    , m_hogManager(new HogOSCManager(this))
 	, m_globalOscCommands(this)
 	, m_projectManager(this)
     , m_eosCueListManager(this)
@@ -37,7 +55,6 @@ MainController::MainController(QQmlApplicationEngine& qmlEngine, QString templat
     , m_updateManager(this)
     , m_anchorManager(this)
     , m_midiMappingManager(this)
-    , m_x32Manager(this)
     , m_handoffManager(this)
 	, m_keyboardEmulator(new KeyboardEmulator(this))
     , m_sendCustomOscToEos(true)
@@ -54,22 +71,21 @@ MainController::MainController(QQmlApplicationEngine& qmlEngine, QString templat
     qmlRegisterType<GuiManager>();
     qmlRegisterType<LogManager>();
     qmlRegisterType<Engine>();
+#ifndef LUMINOSITY_LITE
     qmlRegisterType<AudioEngine>();
-	qmlRegisterType<OutputManager>();
+#endif
 	qmlRegisterType<FileSystemManager>();
     qmlRegisterType<BlockManager>();
 	qmlRegisterType<PowermateListener>();
 	qmlRegisterType<MidiManager>();
 	qmlRegisterType<OSCNetworkManager>();
     qmlRegisterType<EosOSCManager>();
-    qmlRegisterType<HogOSCManager>();
 	qmlRegisterType<ProjectManager>();
     qmlRegisterType<EosCueListManager>();
     qmlRegisterType<EosActiveChannelsManager>();
     qmlRegisterType<UpdateManager>();
     qmlRegisterType<AnchorManager>();
     qmlRegisterType<MidiMappingManager>();
-    qmlRegisterType<X32Manager>();
     qmlRegisterType<HandoffManager>();
 	qmlRegisterType<KeyboardEmulator>();
     // Tell QML that these objects are owned by C++ and should not be deleted by the JS GC:
@@ -78,17 +94,16 @@ MainController::MainController(QQmlApplicationEngine& qmlEngine, QString templat
     QQmlEngine::setObjectOwnership(&m_guiManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_logManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_engine, QQmlEngine::CppOwnership);
+#ifndef LUMINOSITY_LITE
     QQmlEngine::setObjectOwnership(m_audioEngine, QQmlEngine::CppOwnership);
-    QQmlEngine::setObjectOwnership(&m_output, QQmlEngine::CppOwnership);
+#endif
 	QQmlEngine::setObjectOwnership(&m_dao, QQmlEngine::CppOwnership);
 	QQmlEngine::setObjectOwnership(&m_blockManager, QQmlEngine::CppOwnership);
 	QQmlEngine::setObjectOwnership(&m_powermate, QQmlEngine::CppOwnership);
 	QQmlEngine::setObjectOwnership(&m_midi, QQmlEngine::CppOwnership);
 	QQmlEngine::setObjectOwnership(&m_customOsc, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_lightingConsoleConnection, QQmlEngine::CppOwnership);
-    QQmlEngine::setObjectOwnership(&m_audioConsoleConnection, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_eosManager, QQmlEngine::CppOwnership);
-    QQmlEngine::setObjectOwnership(m_hogManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_globalOscCommands, QQmlEngine::CppOwnership);
 	QQmlEngine::setObjectOwnership(&m_projectManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_eosCueListManager, QQmlEngine::CppOwnership);
@@ -96,7 +111,6 @@ MainController::MainController(QQmlApplicationEngine& qmlEngine, QString templat
     QQmlEngine::setObjectOwnership(&m_updateManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_anchorManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_midiMappingManager, QQmlEngine::CppOwnership);
-    QQmlEngine::setObjectOwnership(&m_x32Manager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_handoffManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(m_keyboardEmulator, QQmlEngine::CppOwnership);
 
@@ -137,14 +151,12 @@ void MainController::saveAll() {
 	appState["currentProject"] = m_projectManager.getCurrentProjectName();
 	appState["osc"] = m_customOsc.getState();
     appState["eosConnection"] = m_lightingConsoleConnection.getState();
-    appState["x32Connection"] = m_audioConsoleConnection.getState();
     appState["sendCustomOscToEosValid"] = true;
     appState["sendCustomOscToEos"] = getSendCustomOscToEos();
     appState["midi"] = m_midi.getState();
     appState["updateManager"] = m_updateManager.getState();
     appState["developerMode"] = getDeveloperMode();
     appState["clickSounds"] = getClickSounds();
-    appState["outputManager"] = m_output.getState();
     m_dao.saveFile("", "autosave.ats", appState);
 
 	m_projectManager.saveCurrentProject();
@@ -154,7 +166,7 @@ void MainController::restoreApp() {
     bool lockExisted = m_dao.fileExists("", "luminosus.lock");
     m_dao.saveFile("", "luminosus.lock", QByteArray());
 
-    QStringList combinations{"PowerPoint Fixture.lbc"};
+    QStringList combinations;
     for (QString filename: combinations) {
         if (!m_dao.fileExists("combinations", filename)) {
             m_dao.importFile(":/examples/" + filename, "combinations", true);
@@ -173,12 +185,10 @@ void MainController::restoreApp() {
     if (appState["sendCustomOscToEosValid"].toBool()) {
         setSendCustomOscToEos(appState["sendCustomOscToEos"].toBool());
     }
-    m_audioConsoleConnection.setState(appState["x32Connection"].toObject());
     m_midi.setState(appState["midi"].toObject());
     m_updateManager.setState(appState["updateManager"].toObject());
     setDeveloperMode(appState["developerMode"].toBool());
     setClickSounds(appState["clickSounds"].toBool());
-    m_output.setState(appState["outputManager"].toObject());
 #ifndef Q_OS_ANDROID
     if (lockExisted && !m_forceImport) {
 #else

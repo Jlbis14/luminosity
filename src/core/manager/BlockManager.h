@@ -9,7 +9,9 @@
 #include <QPointer>
 #include <vector>
 #include <QTimer>
+#ifndef LUMINOSITY_LITE
 #include <QSoundEffect>
+#endif
 
 
 // forward declaration to reduce dependencies
@@ -342,8 +344,10 @@ protected:
      */
     QTimer m_randomConnectionTimer;
 
+#ifndef LUMINOSITY_LITE
     QSoundEffect m_clickSound;
     QSoundEffect m_clickUpSound;
+#endif
 };
 
 #endif // BLOCKMANAGER_H

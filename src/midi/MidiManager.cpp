@@ -202,7 +202,14 @@ void MidiManager::initializeOutputs() {
 #ifdef RT_MIDI_AVAILABLE
 #ifndef Q_OS_WIN  // virtual Midi Ports aren't possible with Windows and RtMidi
 	// create virtual output port:
-	RtMidiOut* output = new RtMidiOut();
+	// RtMidiOut throws if no MIDI backend is available (e.g. no /dev/snd/seq on Linux):
+	RtMidiOut* output = nullptr;
+	try {
+		output = new RtMidiOut();
+	} catch ( RtMidiError &error ) {
+		qWarning() << "Could not create virtual MIDI output:" << QString::fromStdString(error.getMessage());
+		output = nullptr;
+	}
 	if (output) {
 		output->openVirtualPort("Luminosus Out");
 		m_outputs.push_back(output);
@@ -336,7 +343,13 @@ void MidiManager::refreshOutputs() {
             continue;
         }
 
-        RtMidiOut* output = new RtMidiOut();
+        RtMidiOut* output = nullptr;
+        try {
+            output = new RtMidiOut();
+        } catch ( RtMidiError &error ) {
+            qWarning() << "Could not create MIDI output:" << QString::fromStdString(error.getMessage());
+            continue;
+        }
         if (!output) continue;
 
         try {

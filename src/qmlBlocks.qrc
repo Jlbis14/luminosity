@@ -70,21 +70,8 @@
         <file>qml/Blocks/Logic/SequencerBlock.qml</file>
         <file>qml/Blocks/Logic/MultiplyBlock.qml</file>
         <file>qml/Blocks/Logic/RecorderBlock.qml</file>
-        <file>qml/Blocks/X32/X32ChannelBlock.qml</file>
         <file>qml/Blocks/Logic/RecorderSlaveBlock.qml</file>
-        <file>qml/Blocks/Theater/CueListBlock.qml</file>
-        <file>qml/Blocks/Theater/DimmerBlock.qml</file>
-        <file>qml/Blocks/Theater/PresetBlock.qml</file>
-        <file>qml/Blocks/Theater/RgbLightBlock.qml</file>
-        <file>qml/Blocks/Theater/SceneSliderBlock.qml</file>
-        <file>qml/Blocks/Theater/VerticalPatchBlock.qml</file>
-        <file>qml/Blocks/X32/X32OscMonitorBlock.qml</file>
-        <file>qml/Blocks/X32/XAirAuxBlock.qml</file>
-        <file>qml/Blocks/Theater/MatrixBlock.qml</file>
-        <file>qml/Blocks/Theater/RgbWLightBlock.qml</file>
-        <file>qml/Blocks/Theater/RgbWAUVLightBlock.qml</file>
         <file>qml/Blocks/Logic/ProjectorShutterBlock.qml</file>
-        <file>qml/Blocks/Theater/CueListHelperBlock.qml</file>
         <file>qml/Blocks/Logic/ToggleBlock.qml</file>
         <file>qml/Blocks/Logic/CommandlineBlock.qml</file>
         <file>qml/Blocks/Logic/TimerBlock.qml</file>
@@ -98,11 +85,6 @@
         <file>qml/Blocks/Logic/PresentationSlideBlock.qml</file>
         <file>qml/Blocks/Logic/PresentationRemoteBlock.qml</file>
         <file>qml/Blocks/Eos/EosSpeedMasterBlock.qml</file>
-        <file>qml/Blocks/sACN/SAcnInBlock.qml</file>
-        <file>qml/Blocks/Logic/DmxValueRangeBlock.qml</file>
-        <file>qml/Blocks/Logic/PresentationSlideDmxBlock.qml</file>
-        <file>qml/Blocks/sACN/VirtualFixtureBlock.qml</file>
-        <file>qml/Blocks/Hog4/Hog4FaderBlock.qml</file>
         <file>qml/Blocks/Controls/LaunchpadButtonBlock.qml</file>
     </qresource>
 </RCC>

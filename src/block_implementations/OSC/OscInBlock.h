@@ -45,8 +45,8 @@ public:
 						"The expected value range of the parameter can be specified above.\n\n"
 						"If the incoming message has no parameters a short pulse of on and off will be emitted "
                         "for each message received.\n\n"
-                        "Example: Receiving the value of Hog Master Fader 3:\n"
-                        "Set path to '/hog/hardware/fader/3'\n"
+                        "Example: Receiving a fader from another OSC device (0 - 255):\n"
+                        "Set path to '/my/fader/3'\n"
                         "+ set value range in block settings to 0 - 255";
         info.qmlFile = "qrc:/qml/Blocks/OSC/OscInBlock.qml";
 		info.complete<OscInBlock>();

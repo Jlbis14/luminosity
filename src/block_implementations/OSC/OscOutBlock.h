@@ -24,8 +24,8 @@ public:
                         "(see settings above)\n"
                         "An absolute value like a time value will not be scaled.\n"
                         "To convert a time (i.e. from BPM Block) to a real BPM value use <bpm>.\n\n"
-                        "Example: Sending the value of a connected slider to Hog Fader 3:\n"
-                        "/hog/hardware/fader/3=<value>";
+                        "Example: Sending the value of a connected slider to Eos Submaster 3:\n"
+                        "/eos/sub/3=<value>";
         info.qmlFile = "qrc:/qml/Blocks/OSC/OscOutBlock.qml";
 		info.complete<OscOutBlock>();
 		return info;

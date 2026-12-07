@@ -11,7 +11,6 @@
 #include "core/manager/BlockManager.h"
 #include "core/manager/HandoffManager.h"
 #include "core/block_data/BlockList.h"
-#include "light/OutputManager.h"
 #include "midi/MidiManager.h"
 #include "midi/MidiMappingManager.h"
 #include "osc/OSCNetworkManager.h"
@@ -20,7 +19,6 @@
 #include "eos_specific/EosCueListManager.h"
 #include "eos_specific/EosActiveChannelsManager.h"
 #include "other/PowermateListener.h"
-#include "other/X32Manager.h"
 #include "version.h"
 #include "utils.h"
 
@@ -30,7 +28,6 @@
 // forward declaration:
 class AudioEngine;
 class KeyboardEmulator;
-class HogOSCManager;
 
 
 /**
@@ -114,11 +111,6 @@ public slots:
      */
     AudioEngine* audioEngine() { return m_audioEngine; }
     /**
-     * @brief output is a Getter for the only OutputManager instance to use in this application
-     * @return a pointer to a OutputManager instance
-     */
-    OutputManager* output() { return &m_output; }
-    /**
      * @brief dao is a Getter for the only FileSystemManager instance to use in this application
      * @return a pointer to a FileSystemManager instance
      */
@@ -150,21 +142,10 @@ public slots:
      */
     OSCNetworkManager* lightingConsole() { return &m_lightingConsoleConnection; }
     /**
-     * @brief audioConsole returns the OSCNetworkManager instance to use for sending commands to
-     * an audio console
-     * @return a pointer to an OSCNetworkManager instance
-     */
-    OSCNetworkManager* audioConsole() { return &m_audioConsoleConnection; }
-    /**
      * @brief eosManager is a Getter for the only EosOSCManager instance to use in this application
      * @return a pointer to an EosOSCManager instance
      */
     EosOSCManager* eosManager() { return &m_eosManager; }
-    /**
-     * @brief hogManager is a Getter for the only HogOSCManager instance to use in this application
-     * @return a pointer to a HogOSCManager instance
-     */
-    HogOSCManager* hogManager() { return m_hogManager; }
     /**
      * @brief projectManager is a Getter for the only ProjectManager instance to use in this application
      * @return a pointer to a ProjectManager instance
@@ -195,11 +176,6 @@ public slots:
      * @return  a pointer to a MidiMappingManager instance
      */
     MidiMappingManager* midiMapping() { return &m_midiMappingManager; }
-    /**
-     * @brief x32Manager is a Getter for the only X32Manager instance to use in this application
-     * @return a pointer to a X32Manager instance
-     */
-    X32Manager* x32Manager() { return &m_x32Manager; }
     /**
      * @brief handoffManager is a Getter for the only HandoffManager instance to use in this application
      * @return a pointer to a HandoffManager instance
@@ -322,16 +298,13 @@ protected:
     LogManager						m_logManager;  //!< LogManager instance
     Engine							m_engine;  //!< Engine instance
     AudioEngine*					m_audioEngine;  //!< AudioEngine instance
-    OutputManager					m_output;  //!< OutputManager instance
     FileSystemManager				m_dao;  //!< FileSystemManager instance
     BlockManager					m_blockManager;  //!< BlockManager instance
     PowermateListener				m_powermate;  //!< PowermateListener instance
     MidiManager						m_midi;  //!< MidiManager instance
     OSCNetworkManager				m_customOsc;  //!< OSCNetworkManager instance for custom OSC commands
     OSCNetworkManager               m_lightingConsoleConnection;  //!< OSCNetworkManager instance for lighting console connection
-    OSCNetworkManager               m_audioConsoleConnection;  //!< OSCNetworkManager instance for audio console connection
     EosOSCManager                   m_eosManager;  //!< EosOSCManager instance
-    HogOSCManager*                  m_hogManager;  //!< HogOSCManager instance
     GlobalOscCommands				m_globalOscCommands;  //!< EosOSCManager instance
     ProjectManager					m_projectManager;  //!< GlobalOscCommands instance
     EosCueListManager               m_eosCueListManager;  //!< EosCueListManager instance
@@ -339,7 +312,6 @@ protected:
     UpdateManager                   m_updateManager;  //!< UpdateManager instance
     AnchorManager                   m_anchorManager;  //!< AnchorManager instance
     MidiMappingManager              m_midiMappingManager;  //!< MidiMappingManager instance
-    X32Manager                      m_x32Manager;  //!< X32Manager instance
     HandoffManager                  m_handoffManager;  //!< HandoffManager instance
 	KeyboardEmulator*				m_keyboardEmulator;  //!< KeyboardEmulator instance
 

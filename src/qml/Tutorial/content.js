@@ -39,10 +39,10 @@ Tip: Start in a new <b>empty group</b> to not save unwanted blocks!" },
         ]
 
 var lighting = [
-            { img: "lighting", text: "To control an <b>Eos</b> or <b>Hog</b> console, click on \
+            { img: "lighting", text: "To control an <b>Eos</b> console, click on \
 <b>'Connect a Console'</b> on the welcome screen and follow the instructions. The connection will appear \
 in the settings under 'Lighting Console'." },
-            { img: "eos-fader-bank", text: "You can then use the Eos or Hog Blocks. For example the <b>Fader Bank Block</b> \
+            { img: "eos-fader-bank", text: "You can then use the Eos Blocks. For example the <b>Fader Bank Block</b> \
 that can also be mapped to a MIDI controller." },
             { img: "eos-cue-list", text: "One or more <b>Cue List Blocks</b> can be added to show different cue lists. \
 The currently active cue is highlighted and cues can be moved, renamed, deleted and notes can be added." },

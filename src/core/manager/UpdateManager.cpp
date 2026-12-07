@@ -20,11 +20,8 @@ UpdateManager::UpdateManager(MainController* controller)
     // disable SSL warnings:
     QLoggingCategory::setFilterRules("qt.network.ssl.warning=false");
 
-    // report application startup after 10s to server:
-    QTimer::singleShot(10*1000, this, SLOT(reportStartup()));
-
-    // check for new version after 6s:
-    QTimer::singleShot(6*1000, this, SLOT(checkForNewVersion()));
+    // Luminosity: the startup report and online version check of the original
+    // Luminosus project are disabled (no telemetry, works fully offline).
 
 
     m_internetConnectionDisabled = false;

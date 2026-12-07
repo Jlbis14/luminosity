@@ -3,7 +3,7 @@
 
 TEMPLATE = app
 
-QT += qml quick multimedia svg core-private networkauth
+QT += qml quick multimedia svg core-private
 
 CONFIG += c++14
 
@@ -118,20 +118,6 @@ SOURCES += main.cpp \
     block_implementations/OSC/OscInBlock.cpp \
     block_implementations/OSC/OscMonitorBlock.cpp \
     block_implementations/OSC/OscOutBlock.cpp \
-    block_implementations/Theater/CueListBlock.cpp \
-    block_implementations/Theater/CueListHelperBlock.cpp \
-    block_implementations/Theater/DimmerBlock.cpp \
-    block_implementations/Theater/MatrixBlock.cpp \
-    block_implementations/Theater/PresetBlock.cpp \
-    block_implementations/Theater/RgbLightBlock.cpp \
-    block_implementations/Theater/RgbWAUVLightBlock.cpp \
-    block_implementations/Theater/RgbWLightBlock.cpp \
-    block_implementations/Theater/SceneSliderBlock.cpp \
-    block_implementations/Theater/VerticalPatchBlock.cpp \
-    block_implementations/X32/X32ChannelBlock.cpp \
-    block_implementations/X32/X32OscMonitorBlock.cpp \
-    block_implementations/X32/XAirAuxBlock.cpp \
-    core/Cue.cpp \
     core/MainController.cpp \
     core/Matrix.cpp \
     core/NodeData.cpp \
@@ -140,7 +126,6 @@ SOURCES += main.cpp \
     core/block_data/BlockBase.cpp \
     core/block_data/BlockList.cpp \
     core/block_data/BlockList_blocks.cpp \
-    core/block_data/FixtureBlock.cpp \
     core/block_data/InOutBlock.cpp \
     core/block_data/OneInputBlock.cpp \
     core/block_data/OneOutputBlock.cpp \
@@ -159,9 +144,6 @@ SOURCES += main.cpp \
     eos_specific/EosCueListManager.cpp \
     eos_specific/EosOSCManager.cpp \
     eos_specific/EosOSCMessage.cpp \
-    light/ArtNetDiscoveryManager.cpp \
-    light/ArtNetSender.cpp \
-    light/OutputManager.cpp \
     midi/MidiManager.cpp \
     midi/MidiMappingManager.cpp \
     osc/GlobalOscCommands.cpp \
@@ -169,7 +151,6 @@ SOURCES += main.cpp \
     osc/OSCNetworkManager.cpp \
     osc/OSCParser.cpp \
     other/PowermateListener.cpp \
-    other/X32Manager.cpp \
     qtquick_items/AudioBarSpectrumItem.cpp \
     qtquick_items/AudioSpectrumItem.cpp \
     qtquick_items/BezierCurve.cpp \
@@ -188,23 +169,6 @@ SOURCES += main.cpp \
     block_implementations/Logic/PresentationSlideBlock.cpp \
     block_implementations/Logic/PresentationRemoteBlock.cpp \
     block_implementations/Eos/EosSpeedMasterBlock.cpp \
-    sacn/sacnlistener.cpp \
-    sacn/sacnsender.cpp \
-    sacn/sacnsocket.cpp \
-    sacn/sacnuniverselistmodel.cpp \
-    sacn/streamcommon.cpp \
-    sacn/streamingacn.cpp \
-    sacn/ACNShare/CID.cpp \
-    sacn/ACNShare/ipaddr.cpp \
-    sacn/ACNShare/tock.cpp \
-    sacn/ACNShare/VHD.cpp \
-    block_implementations/sACN/SAcnInBlock.cpp \
-    block_implementations/Logic/DmxValueRangeBlock.cpp \
-    block_implementations/Logic/PresentationSlideDmxBlock.cpp \
-    light/BasicSAcnSender.cpp \
-    block_implementations/sACN/VirtualFixtureBlock.cpp \
-    block_implementations/Hog4/Hog4FaderBlock.cpp \
-    eos_specific/HogOSCManager.cpp \
     eos_specific/OSCDiscovery.cpp
 
 HEADERS += \
@@ -295,20 +259,6 @@ HEADERS += \
     block_implementations/OSC/OscInBlock.h \
     block_implementations/OSC/OscMonitorBlock.h \
     block_implementations/OSC/OscOutBlock.h \
-    block_implementations/Theater/CueListBlock.h \
-    block_implementations/Theater/CueListHelperBlock.h \
-    block_implementations/Theater/DimmerBlock.h \
-    block_implementations/Theater/MatrixBlock.h \
-    block_implementations/Theater/PresetBlock.h \
-    block_implementations/Theater/RgbLightBlock.h \
-    block_implementations/Theater/RgbWAUVLightBlock.h \
-    block_implementations/Theater/RgbWLightBlock.h \
-    block_implementations/Theater/SceneSliderBlock.h \
-    block_implementations/Theater/VerticalPatchBlock.h \
-    block_implementations/X32/X32ChannelBlock.h \
-    block_implementations/X32/X32OscMonitorBlock.h \
-    block_implementations/X32/XAirAuxBlock.h \
-    core/Cue.h \
     core/MainController.h \
     core/Matrix.h \
     core/NodeData.h \
@@ -318,11 +268,9 @@ HEADERS += \
     core/block_data/BlockBase.h \
     core/block_data/BlockInterface.h \
     core/block_data/BlockList.h \
-    core/block_data/FixtureBlock.h \
     core/block_data/InOutBlock.h \
     core/block_data/OneInputBlock.h \
     core/block_data/OneOutputBlock.h \
-    core/block_data/SceneBlockInterface.h \
     core/manager/AnchorManager.h \
     core/manager/BlockManager.h \
     core/manager/Engine.h \
@@ -358,9 +306,6 @@ HEADERS += \
     ffft/OscSinCos.h \
     ffft/OscSinCos.hpp \
     ffft/def.h \
-    light/ArtNetDiscoveryManager.h \
-    light/ArtNetSender.h \
-    light/OutputManager.h \
     midi/MidiManager.h \
     midi/MidiMappingManager.h \
     osc/GlobalOscCommands.h \
@@ -368,7 +313,6 @@ HEADERS += \
     osc/OSCNetworkManager.h \
     osc/OSCParser.h \
     other/PowermateListener.h \
-    other/X32Manager.h \
     qtquick_items/AudioBarSpectrumItem.h \
     qtquick_items/AudioSpectrumItem.h \
     qtquick_items/BezierCurve.h \
@@ -389,26 +333,6 @@ HEADERS += \
     block_implementations/Logic/PresentationSlideBlock.h \
     block_implementations/Logic/PresentationRemoteBlock.h \
     block_implementations/Eos/EosSpeedMasterBlock.h \
-    sacn/sacnlistener.h \
-    sacn/sacnsender.h \
-    sacn/sacnsocket.h \
-    sacn/sacnuniverselistmodel.h \
-    sacn/streamcommon.h \
-    sacn/streamingacn.h \
-    sacn/ACNShare/CID.h \
-    sacn/ACNShare/defpack.h \
-    sacn/ACNShare/deftypes.h \
-    sacn/ACNShare/ipaddr.h \
-    sacn/ACNShare/tock.h \
-    sacn/ACNShare/VHD.h \
-    sacn/consts.h \
-    block_implementations/sACN/SAcnInBlock.h \
-    block_implementations/Logic/DmxValueRangeBlock.h \
-    block_implementations/Logic/PresentationSlideDmxBlock.h \
-    light/BasicSAcnSender.h \
-    block_implementations/sACN/VirtualFixtureBlock.h \
-    block_implementations/Hog4/Hog4FaderBlock.h \
-    eos_specific/HogOSCManager.h \
     eos_specific/OSCDiscovery.h
 
 DISTFILES += \
@@ -416,27 +340,43 @@ DISTFILES += \
     doc/Changelog.txt \
     LICENSE.txt \
     README.md \
-    android/AndroidManifest.xml \
-    android/gradle/wrapper/gradle-wrapper.jar \
-    android/gradlew \
-    android/res/values/libs.xml \
-    android/build.gradle \
-    android/gradle/wrapper/gradle-wrapper.properties \
-    android/gradlew.bat \
     luminosus.rc \
     Doxyfile \
-    ios/Info.plist \
-    ios/artwork/Icon_60@2x.png \
-    ios/artwork/Icon_60@3x.png \
-    ios/artwork/Icon_76.png \
-    ios/artwork/Icon_76@2x.png \
-    ios/artwork/iTunesArtwork.png \
-    ios/artwork/iTunesArtwork@2x.png \
     amazon_dash.py \
     GoogleCloudSpeech_gRPC_Notes.txt \
     speech_recognition_server.py
 
 # ------------------ OS specific -----------------------
+
+# ------------------ Lightweight build (Raspberry Pi 3B+ and similar) -----------------------
+# qmake CONFIG+=lite
+# Drops QtMultimedia and everything that depends on it: Sound2Light, audio playback,
+# video, click sounds. Smaller binary, fewer runtime packages, less RAM.
+lite {
+    DEFINES += LUMINOSITY_LITE
+    QT -= multimedia
+    LITE_EXCLUDED = \
+        audio/AudioEngine \
+        audio/AudioInputAnalyzer \
+        audio/AudioPlayerQt \
+        audio/AudioWaveform \
+        audio/QWaveDecoder \
+        audio/SpeechInputAnalyzer \
+        block_implementations/Audio/AudioLevelBlock \
+        block_implementations/Audio/AudioPlaybackBlock \
+        block_implementations/Audio/AudioStreamingBlock \
+        block_implementations/Audio/AudioVolumeBlock \
+        block_implementations/Audio/BeatDetectionBlock \
+        block_implementations/Info/VideoBlock \
+        qtquick_items/AudioBarSpectrumItem \
+        qtquick_items/AudioSpectrumItem \
+        qtquick_items/SpectralHistoryItem
+    for(f, LITE_EXCLUDED) {
+        SOURCES -= $${f}.cpp
+        HEADERS -= $${f}.h
+    }
+    RESOURCES -= sounds.qrc
+}
 
 # set OS specific configuration flags:
 unix:!macx:!android:!ios {
@@ -464,13 +404,6 @@ linux_specific {
     LIBS += -L/alsa/ -lasound -lpthread
 }
 
-# Temporary add VLC-Qt lib for linux till a solution for the GStreamer bug with Ubuntu is found:
-linux_specific {
-    DEFINES += USE_VLC_LIB
-    LIBS += -lVLCQtCore
-    SOURCES += audio/AudioPlayerVlc.cpp
-    HEADERS += audio/AudioPlayerVlc.h
-}
 
 # include winmm lib on Windows for RtMidi
 win32:LIBS += -lwinmm
