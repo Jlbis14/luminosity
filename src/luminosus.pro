@@ -3,7 +3,7 @@
 
 TEMPLATE = app
 
-QT += qml quick multimedia svg core-private networkauth
+QT += qml quick multimedia svg core-private
 
 CONFIG += c++14
 
@@ -464,13 +464,6 @@ linux_specific {
     LIBS += -L/alsa/ -lasound -lpthread
 }
 
-# Temporary add VLC-Qt lib for linux till a solution for the GStreamer bug with Ubuntu is found:
-linux_specific {
-    DEFINES += USE_VLC_LIB
-    LIBS += -lVLCQtCore
-    SOURCES += audio/AudioPlayerVlc.cpp
-    HEADERS += audio/AudioPlayerVlc.h
-}
 
 # include winmm lib on Windows for RtMidi
 win32:LIBS += -lwinmm
