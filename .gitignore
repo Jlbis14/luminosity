@@ -38,3 +38,6 @@ Makefile*
 build-luminosus*/
 
 *.qmlc
+# Raspberry Pi build script output
+build-full/
+build-lite/

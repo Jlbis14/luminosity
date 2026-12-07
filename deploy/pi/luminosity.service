@@ -1,0 +1,23 @@
+# Boot straight into Luminosity on a Raspberry Pi.
+# Install:
+#   sudo cp deploy/pi/luminosity.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now luminosity
+# Change User= if your login is not "pi". That user must be in the video, render, input and audio groups.
+[Unit]
+Description=Luminosity (Eos companion)
+After=network-online.target systemd-user-sessions.service
+Wants=network-online.target
+Conflicts=getty@tty1.service
+
+[Service]
+User=pi
+SupplementaryGroups=video render input audio
+Environment=LUMINOSITY_BIN=/opt/luminosity/luminosity
+ExecStart=/opt/luminosity/luminosity-kiosk.sh
+Restart=on-failure
+RestartSec=3
+StandardInput=tty
+TTYPath=/dev/tty1
+
+[Install]
+WantedBy=multi-user.target

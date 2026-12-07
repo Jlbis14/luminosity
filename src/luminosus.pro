@@ -348,6 +348,36 @@ DISTFILES += \
 
 # ------------------ OS specific -----------------------
 
+# ------------------ Lightweight build (Raspberry Pi 3B+ and similar) -----------------------
+# qmake CONFIG+=lite
+# Drops QtMultimedia and everything that depends on it: Sound2Light, audio playback,
+# video, click sounds. Smaller binary, fewer runtime packages, less RAM.
+lite {
+    DEFINES += LUMINOSITY_LITE
+    QT -= multimedia
+    LITE_EXCLUDED = \
+        audio/AudioEngine \
+        audio/AudioInputAnalyzer \
+        audio/AudioPlayerQt \
+        audio/AudioWaveform \
+        audio/QWaveDecoder \
+        audio/SpeechInputAnalyzer \
+        block_implementations/Audio/AudioLevelBlock \
+        block_implementations/Audio/AudioPlaybackBlock \
+        block_implementations/Audio/AudioStreamingBlock \
+        block_implementations/Audio/AudioVolumeBlock \
+        block_implementations/Audio/BeatDetectionBlock \
+        block_implementations/Info/VideoBlock \
+        qtquick_items/AudioBarSpectrumItem \
+        qtquick_items/AudioSpectrumItem \
+        qtquick_items/SpectralHistoryItem
+    for(f, LITE_EXCLUDED) {
+        SOURCES -= $${f}.cpp
+        HEADERS -= $${f}.h
+    }
+    RESOURCES -= sounds.qrc
+}
+
 # set OS specific configuration flags:
 unix:!macx:!android:!ios {
     CONFIG += linux_specific

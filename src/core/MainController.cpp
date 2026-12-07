@@ -1,6 +1,8 @@
 #include "core/MainController.h"
 
+#ifndef LUMINOSITY_LITE
 #include "audio/AudioEngine.h"
+#endif
 #include "core/manager/KeyboardEmulator.h"
 
 #include <QSysInfo>
@@ -14,12 +16,32 @@
 
 #include <string>
 
+namespace {
+// Update rate of the block engine. The lite build defaults to 30 fps to save CPU
+// on small boards; override with the LUMINOSITY_FPS environment variable (10-100).
+int engineFps() {
+#ifdef LUMINOSITY_LITE
+    int fps = 30;
+#else
+    int fps = 50;
+#endif
+    bool ok = false;
+    int envFps = qEnvironmentVariableIntValue("LUMINOSITY_FPS", &ok);
+    if (ok && envFps >= 10 && envFps <= 100) fps = envFps;
+    return fps;
+}
+}  // namespace
+
 MainController::MainController(QQmlApplicationEngine& qmlEngine, QString templateFile, bool forceImport, QObject* parent)
     : QObject(parent)
     , m_guiManager(this, qmlEngine)
     , m_logManager(this)
-    , m_engine(this)
+    , m_engine(this, engineFps())
+#ifndef LUMINOSITY_LITE
     , m_audioEngine(new AudioEngine(this))
+#else
+    , m_audioEngine(nullptr)
+#endif
     , m_blockManager(this)
     , m_powermate()
 	, m_midi(this)
@@ -49,7 +71,9 @@ MainController::MainController(QQmlApplicationEngine& qmlEngine, QString templat
     qmlRegisterType<GuiManager>();
     qmlRegisterType<LogManager>();
     qmlRegisterType<Engine>();
+#ifndef LUMINOSITY_LITE
     qmlRegisterType<AudioEngine>();
+#endif
 	qmlRegisterType<FileSystemManager>();
     qmlRegisterType<BlockManager>();
 	qmlRegisterType<PowermateListener>();
@@ -70,7 +94,9 @@ MainController::MainController(QQmlApplicationEngine& qmlEngine, QString templat
     QQmlEngine::setObjectOwnership(&m_guiManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_logManager, QQmlEngine::CppOwnership);
     QQmlEngine::setObjectOwnership(&m_engine, QQmlEngine::CppOwnership);
+#ifndef LUMINOSITY_LITE
     QQmlEngine::setObjectOwnership(m_audioEngine, QQmlEngine::CppOwnership);
+#endif
 	QQmlEngine::setObjectOwnership(&m_dao, QQmlEngine::CppOwnership);
 	QQmlEngine::setObjectOwnership(&m_blockManager, QQmlEngine::CppOwnership);
 	QQmlEngine::setObjectOwnership(&m_powermate, QQmlEngine::CppOwnership);

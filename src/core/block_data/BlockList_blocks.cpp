@@ -1,11 +1,21 @@
 #include "BlockList.h"
 
+#ifndef LUMINOSITY_LITE
 #include "block_implementations/Audio/AudioVolumeBlock.h"
+#endif
+#ifndef LUMINOSITY_LITE
 #include "block_implementations/Audio/AudioPlaybackBlock.h"
+#endif
 #include "block_implementations/Audio/BpmBlock.h"
+#ifndef LUMINOSITY_LITE
 #include "block_implementations/Audio/BeatDetectionBlock.h"
+#endif
+#ifndef LUMINOSITY_LITE
 #include "block_implementations/Audio/AudioLevelBlock.h"
+#endif
+#ifndef LUMINOSITY_LITE
 #include "block_implementations/Audio/AudioStreamingBlock.h"
+#endif
 #include "block_implementations/Controls/SwitchBlock.h"
 #include "block_implementations/Controls/ButtonBlock.h"
 #include "block_implementations/Controls/LaunchpadButtonBlock.h"
@@ -35,7 +45,9 @@
 #include "block_implementations/Info/ClockBlock.h"
 #include "block_implementations/Info/NotesBlock.h"
 #include "block_implementations/Info/ImageBlock.h"
+#ifndef LUMINOSITY_LITE
 #include "block_implementations/Info/VideoBlock.h"
+#endif
 #include "block_implementations/Info/StyledTextBlock.h"
 #include "block_implementations/Logic/DecayBlock.h"
 #include "block_implementations/Logic/DelayBlock.h"
@@ -130,10 +142,14 @@ void BlockList::addAllBlocks() {
     addBlock(ColorizeBlock::info());
 
     // Media Playback
+#ifndef LUMINOSITY_LITE
     addBlock(AudioPlaybackBlock::info());
     addBlock(AudioStreamingBlock::info());
+#endif
     addBlock(ImageBlock::info());
+#ifndef LUMINOSITY_LITE
     addBlock(VideoBlock::info());
+#endif
     addBlock(PresentationSlideBlock::info());
     addBlock(PresentationRemoteBlock::info());
     addBlock(ProjectorShutterBlock::info());
@@ -187,9 +203,11 @@ void BlockList::addAllBlocks() {
 
 
     // Sound2Light
+#ifndef LUMINOSITY_LITE
     addBlock(AudioLevelBlock::info());
     addBlock(AudioVolumeBlock::info());
     addBlock(BeatDetectionBlock::info());
+#endif
     addBlock(BpmBlock::info());
 
     // OSC
